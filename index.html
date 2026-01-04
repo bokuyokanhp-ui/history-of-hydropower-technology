@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <title>水力発電の計測・監視・制御の技術史年表</title>
+    
+    <!-- TimelineJS CSS -->
+    <link title="timeline-styles" rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'ヒラギノ角ゴ ProN', 'Hiragino Kaku Gothic ProN', 'メイリオ', Meiryo, sans-serif;
+            margin: 0;
+            padding: 20px;
+            padding-top: 70px;
+            background-color: #f5f5f5;
+        }
+        
+        /* スライダーのスタイル */
+        .ticker-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 0;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        
+        .ticker-label {
+            display: inline-block;
+            background-color: #0066cc;
+            padding: 5px 15px;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .ticker-slider-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+        
+        .ticker-content {
+            text-align: center;
+            font-size: 14px;
+            padding: 5px 20px;
+            color: white;
+            min-height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease-in-out;
+            width: 100%;
+        }
+        
+        .ticker-content.fade-out {
+            opacity: 0;
+        }
+        
+        .ticker-button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 3px;
+            margin: 0 3px;
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+        
+        .ticker-button:hover {
+            background-color: #0052a3;
+        }
+        
+        .ticker-button:active {
+            background-color: #003d7a;
+        }
+        
+        .ticker-button.active {
+            background-color: #00cc66;
+        }
+        
+        .ticker-controls {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        #timeline-embed {
+            width: 100%;
+            height: 800px;
+        }
+        
+        /* 用語のスタイル */
+        .term {
+            color: #0066cc;
+            cursor: pointer;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            text-underline-offset: 2px;
+        }
+        .term:hover {
+            color: #004499;
+            background-color: #e6f2ff;
+        }
+        
+        /* モーダルウィンドウ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #0066cc;
+        }
+        
+        .modal-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #0066cc;
+            margin: 0;
+        }
+        
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+        
+        .modal-body {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- スライダー -->
+    <div class="ticker-container">
+        <span class="ticker-label">技術史年表</span>
+        <div class="ticker-slider-wrapper">
+            <div class="ticker-content" id="tickerContent">読み込み中...</div>
+        </div>
+        <div class="ticker-controls">
+            <button class="ticker-button active" id="autoButton" title="自動/手動切り替え">自動</button>
+            <button class="ticker-button" id="nextButton" title="次へ">▶</button>
+        </div>
+    </div>
+    
+    <div class="timeline-container">
+        <h1>水力発電の計測・監視・制御の技術史年表</h1>
+        <div id="timeline-embed"></div>
+    </div>
+    
+    <!-- モーダルウィンドウ -->
+    <div id="termModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTermName"></h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="modalExplanation"></div>
+        </div>
+    </div>
+
+    <!-- TimelineJS JavaScript -->
+    <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+    
+    <script>
+        // 水力発電の計測・監視・制御の技術史データ
+        const timelineData = {
+            "events": [
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "-3000",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "量水標（定規）時代の始まり",
+                        "text": "<p>人類最古の水位計測方法。古代エジプトやメソポタミア文明の時代から、ナイル川やチグリス・ユーフラテス川の水位を石や木の目盛り（量水標）で記録していた。電力不要で安価、設置が簡単だが、目視による直接読み取りが必要。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1603",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "江戸時代の水尺（日本）",
+                        "text": "<p>江戸時代（1603-1868年）に治水事業が発達し、各地の河川に「水尺」と呼ばれる木製の目盛り板が設置された。日本における量水標の歴史の始まり。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1868",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "明治時代の鉄製量水標の標準化（日本）",
+                        "text": "<p>明治時代（1868-1912年）に入ると、鉄製の量水標が標準化され、全国の主要河川に設置された。量水標は1950年代まで主流だったが、自動化の要求と安全性の問題から、機械式計測器への移行が進んだ。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1878",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "世界初の水力発電所と計測技術の始まり",
+                        "text": "<p>ウィリアム・アームストロングが世界初の水力発電所を建設。基本的な計測技術の始まりで、初期の水位計測には浮き式や圧力式が用いられた。電圧計・電流計などの基本的な計測器が使用された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1900",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "自動制御システムの導入",
+                        "text": "<p>機械式の調速機（ガバナー）が実用化され、水車の回転速度を自動制御する技術が確立された。圧力式水位計の普及が始まる。水力発電システムの安定運転が可能になった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1920",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "遠隔監視システムの始まり",
+                        "text": "<p>電気式のテレメーターシステムが導入され、遠隔地からの監視が可能になった。水位データの遠隔伝送が実現され、複数の発電所を統合管理する技術が発展した。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1950",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "フロート式水位計の普及開始",
+                        "text": "<p>日本の高度経済成長期に水力発電所の建設ラッシュが始まり、量水標の限界を克服するため、フロート式水位計が広く採用された。フロート（浮子）が水面の上下に追従し、ワイヤーとプーリー機構を通じて機械的な変位を電気信号に変換する方式。アナログ計算機による最適運転制御も実用化された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1960",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "記録紙式自動記録装置の普及",
+                        "text": "<p>フロート式水位計に記録紙式の自動記録装置が普及し、24時間連続監視が可能になった。アナログ記録紙による長期データ保存が実現。1960年代後半には、デジタル表示器や遠隔監視システムが導入された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "-500",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "ピタゴラスの定理の確立",
+                        "text": "<p>古代ギリシャのピタゴラス（またはピタゴラス学派）により、直角三角形の辺の長さの関係を示すピタゴラスの定理（三平方の定理）が確立された。定理：$a^2 + b^2 = c^2$（$c$は斜辺）。この定理は、距離計測、三角測量、位置計算の数学的基盤となり、水力発電所の建設時の測量、水位計の設置位置と計測距離の計算、レーダー・超音波による距離計測（直角三角形の関係を利用）、複数センサー間の距離計算など、計測・監視システムの位置計算の基礎理論となった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "-200",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "三角関数の基礎理論の確立",
+                        "text": "<p>古代ギリシャのヒッパルコスやプトレマイオスにより、三角関数（サイン、コサイン、タンジェント）の基礎理論が確立された。ピタゴラスの定理を基礎として、後にプトレマイオスが弦の表を作成し、三角関数の実用的な計算が可能になった。三角関数は周期現象を記述する数学的ツールとして、後のフーリエ級数・フーリエ変換の基礎となり、信号処理による高精度な水位計測の数学的根拠となった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1684",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "微分と積分の確立",
+                        "text": "<p>ゴットフリート・ライプニッツが微積分学の論文を発表し、微分と積分の記号法を確立。アイザック・ニュートンも独立に微積分を発見した（1665-1667年）。微分は変化率を、積分は面積や体積を求める数学的手法として確立され、物理現象の数式化を可能にした。制御理論、信号処理、最適化問題などの数学的基盤となり、後の自動制御システムやデジタル信号処理技術の開発を支えた。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1822",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "フーリエ変換の基礎理論の確立",
+                        "text": "<p>ジョゼフ・フーリエが「熱の解析的理論」を発表し、フーリエ変換の基礎理論を確立。任意の周期関数を三角関数の級数で表現するフーリエ級数、および非周期関数を扱うフーリエ変換の数学的基盤が構築された。三角関数と微積分の理論を基礎として、後のFFT（高速フーリエ変換）アルゴリズムの理論的基礎となり、信号処理による高精度な水位計測の数学的根拠となった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1948",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "情報理論の確立",
+                        "text": "<p>クロード・シャノンが情報理論を確立。デジタル信号処理とデータ通信の数学的基盤を提供。アナログ信号のデジタル化、ノイズ除去、データ圧縮などの理論的基礎となり、後のデジタル計測システムやSCADAシステムの発展を支えた。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1965",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "FFT（高速フーリエ変換）アルゴリズムの開発",
+                        "text": "<p>クーリーとテューキーがFFTアルゴリズムを開発。フーリエ変換の計算時間を大幅に短縮し、実用的な信号処理を可能にした。後に信号処理による高精度な水位計測の基礎技術となる。カオスな信号から「真実の水位」を分離する数学的基盤が確立された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1940",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "レーダー技術の確立",
+                        "text": "<p>第二次世界大戦中、軍事技術としてレーダー（RADAR: Radio Detection and Ranging）が急速に発展。電磁波を送信し、対象物からの反射波を受信することで距離・方向・速度を測定する技術が確立された。レーダーの基本原理が、後に電波式水位計（FMCW方式）の技術的ルーツとなった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1983",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "TCP/IPの完全移行",
+                        "text": "<p>ARPANET（インターネットの前身）がTCP/IPに完全移行。TCP/IPは世界標準の通信プロトコルとして確立され、1990年代のインターネット爆発的普及により、水位計のネットワーク化と統合監視システムの基盤技術となった。異なるメーカーの水位計を1つのシステムで監視可能にし、Webブラウザからのアクセスを可能にした。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1980",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "超音波式水位計の実用化",
+                        "text": "<p>日本の電子技術が成熟期を迎え、超音波式水位計が実用化された。軍事技術（ソナー）の民生転用として、非接触計測の画期的な進歩となった。送電網の整備、UPS（無停電電源装置）の普及、バッテリー技術の進歩により安定した電力供給が確保され、マイクロプロセッサとデジタル信号処理を必要とする超音波式が実用化可能になった。アナログ出力（4-20mA）をPLCで受信し、RS-232CまたはRS-485シリアル通信で制御室のコンピュータに送信する方式が採用された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1990",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "温度補正機能内蔵の超音波式水位計の普及",
+                        "text": "<p>マイクロプロセッサの低価格化により、温度センサーを内蔵し音速補正を自動実行する高精度タイプの超音波式水位計が普及。デジタル制御システムの実用化も進み、精密な制御が可能になった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1971",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "世界初のマイクロプロセッサの誕生",
+                        "text": "<p>Intel 4004（4ビット）が世界初のマイクロプロセッサとして登場。その後、8ビット（Intel 8080、1974年）、16ビット（Intel 8086、1978年）と進化。この時代は、CPU、メモリ、入出力回路が別々のチップに分かれていた。SoC（System on Chip）の歴史の始まり。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1980",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "マイコン（マイクロコントローラ）の普及",
+                        "text": "<p>CPU、メモリ、入出力を1チップに統合したマイコンが登場（例：Intel 8051）。これがSoCの原型。しかし、信号処理機能は未搭載で、単純な制御用途に限定されていた。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1980",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "SCADAシステムの普及",
+                        "text": "<p>監視制御・データ取得システム（SCADA）が広く導入され、複数の発電所を統合管理できるようになった。24時間365日の連続監視とリアルタイム制御が実現された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1981",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "パソコン（PC）の普及と制御システムへの応用",
+                        "text": "<p>IBM PCが登場し、パソコンがビジネス用途に普及し始める。制御室での監視システム、SCADAシステムの実行環境としてパソコンが採用される。データ処理、制御ソフトウェアの実行、リアルタイムデータの可視化、グラフ表示、アラーム機能の実装が可能になった。Windows環境での開発が進み、制御室のオペレーター向けデスクトップアプリケーションの基盤となった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1985",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "ARMアーキテクチャの登場",
+                        "text": "<p>ARM（Advanced RISC Machine）アーキテクチャが開発される。低消費電力と高い処理性能を両立する技術として、後のSoC計測器の基盤となる。スマートフォン向けに開発された電力効率と、FFT演算を高速化するSIMD命令セット（NEON命令）が完備され、世界標準のため開発ソフトの資産が豊富。ARMのFFT演算命令とSIMD命令が高精度計測を支える。ただし、製造ごとにライセンス料が発生する。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1990",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "DSP統合SoCの始まり",
+                        "text": "<p>デジタル信号処理（DSP）機能を内蔵したSoCが登場。携帯電話の普及により、音声処理、変復調処理を1チップで実現する必要が生じた。Texas InstrumentsのOMAPシリーズなどが代表例。プロセスルールは0.5μm（500nm）程度。SoCの統合要素が拡大し、CPU + メモリ + 入出力 + DSPが1チップに集積された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1990",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "携帯電話の普及と遠隔監視への応用",
+                        "text": "<p>第二世代携帯電話（2G）が普及し、デジタル通信が実現。携帯電話による遠隔監視、緊急連絡、異常時の通知が可能になった。発電所の運転員が現場外からも連絡を受けることができ、緊急時の対応が迅速化。モバイル通信技術が、後のスマートフォンによる監視システムの基盤となった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1990",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "分散制御システム（DCS）の導入",
+                        "text": "<p>分散制御システムが導入され、より柔軟で信頼性の高い制御が実現された。レーダー式水位計の実用化が始まる。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1997",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "IEEE 802.11（Wi-Fi）規格の制定",
+                        "text": "<p>IEEE（米国電気電子学会）がIEEE 802.11規格を制定。最初のWi-Fi規格として、無線LAN技術の標準化が始まった。通信速度1-2Mbps。その後、802.11b（1999年、11Mbps）、802.11g（2003年、54Mbps）、802.11n（2009年、Wi-Fi 4、600Mbps）と進化し、水位計のネットワーク化の基盤技術となった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "1995",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "PHPの開発",
+                        "text": "<p>PHP（PHP: Hypertext Preprocessor）が開発される。サーバーサイドスクリプト言語として、Webアプリケーション開発に強みを持つ。2000年代後半から、Webベースの監視システム、レポート生成システム、データ可視化ダッシュボード、RESTful APIの開発に広く使用される。本社から全国の発電所を監視するWebアプリケーションの開発に適しており、HTML、CSS、JavaScriptと自然に統合可能。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2000",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "C#プログラミング言語の開発",
+                        "text": "<p>MicrosoftがC#（C-Sharp）を開発。オブジェクト指向プログラミング言語として、Windows環境でのアプリケーション開発に強みを持つ。WindowsベースのSCADAシステムの開発、制御室の監視画面（HMI）の開発、制御ソフトウェア（発電量制御、水門制御）の開発に広く使用される。.NET Frameworkによる豊富なライブラリを活用し、リアルタイムデータの可視化、グラフ表示、アラーム機能を実装。PLC（プログラマブルロジックコントローラ）との通信（Modbus、OPC UAなど）にも使用される。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2000",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "マルチコアSoCと無線通信統合の加速",
+                        "text": "<p>ARMアーキテクチャの普及により、低消費電力で高性能なARMコアがSoCの主流に。マルチコア化（デュアルコア、クアッドコア）が進展。Wi-Fi、Bluetooth、GPSなどの無線通信機能がSoCに内蔵されるようになった。プロセスルールは90nm（2003年）→65nm（2006年）→45nm（2008年）と微細化が進展。スマートフォンの登場（2007年、iPhone）により、SoCの需要が爆発的に増加。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2000",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "超音波式水位計のノイズ除去機能強化とSCADAシステムとの連携",
+                        "text": "<p>デジタル信号処理技術の進歩により、超音波式水位計のノイズ除去機能が強化された。高速ADC（16-24ビット、1MHz以上）の実用化、DSPチップの高性能化、デジタルフィルタ技術（IIR、FIR、適応フィルタ、ウェーブレット変換）の進歩、カルマンフィルタによる予測的フィルタリングが実現。内蔵マイクロプロセッサが直接デジタル出力（RS-232C、RS-485、イーサネット）を提供し、WindowsベースのSCADAシステムと直接接続。TCP/IPプロトコルによるネットワーク化が実現し、複数の水位計を1つのコンピュータで集中監視可能になった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2005",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "電波式（FMCW）水位計の実用化",
+                        "text": "<p>スマートフォンの爆発的普及によりミリ波帯の半導体チップが大量生産され、コストが劇的に低下。欧米でFMCW（Frequency Modulated Continuous Wave）方式の電波式水位計が実用化された。レーダー技術の民生転用として、電磁波（ミリ波、24GHz帯）を使用した非接触計測が実現。光速に近い速度（約30万km/s）で計測するため、天候の影響をほぼ受けず、超音波式の課題（音速の温度依存、泡立ち、霧・雪の影響）を克服した。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2007",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "iPhoneの登場とスマートフォンの普及",
+                        "text": "<p>AppleがiPhoneを発売し、スマートフォン時代が始まる。スマートフォンの普及により、モバイルアプリによる監視システムが実現。Webベースの監視システムへのアクセス、リアルタイムデータの可視化、プッシュ通知による異常検知、遠隔操作が可能になった。発電所の運転員がスマートフォンから発電量データを確認し、異常時に通知を受け取ることができるようになった。また、スマートフォンの需要により、SoCの大量生産が進み、ミリ波帯の半導体チップのコストが劇的に低下し、電波式水位計の実用化を後押しした。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2010",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "高度な統合SoCとGPU・AI機能の統合",
+                        "text": "<p>GPU統合（画像処理専用のGPUコアがSoCに内蔵）、AIアクセラレータ（NPU: Neural Processing Unit）が搭載されたSoCが登場。プロセスルールは28nm（2011年）→20nm（2014年）→14nm（2015年）→10nm（2017年）→7nm（2018年）と微細化が進展。水位計への応用：2010年代前半から、24GHz帯FMCWレーダー用SoCが実用化。省電力化により、バッテリー駆動のIoTデバイス向けに超低消費電力SoCが開発された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2010",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "RISC-Vアーキテクチャの公開",
+                        "text": "<p>カリフォルニア大学バークレー校がRISC-Vアーキテクチャを公開。オープンソースのCPU命令セットアーキテクチャ（ISA）として、ライセンス料がゼロで誰でも自由に使用・改変・実装できる。水位計測に特化した拡張命令を追加できるため、将来の完全内製チップ設計により、性能向上とコスト削減を同時に実現する戦略的カードとなる。2025-2030年頃には、IoTデバイス市場でARMと並ぶ、または上回るシェアを獲得すると予測される。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2010",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "スマートグリッドへの対応",
+                        "text": "<p>スマートグリッド技術に対応した高度な制御システムが導入され、需要応答制御が実現された。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2015",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "FMCW技術による1mm精度の高精度水位計測の実用化",
+                        "text": "<p>日本でFMCW技術を用いたレーダー式水位計が本格導入。77GHz帯の採用が増加し、より高い周波数により精度と解像度が向上。FFT演算により1mm精度の水位計測が可能になった。ARMプロセッサのFFT演算命令が高精度計測を支える。周波数 $f$ の変化が光速 $c$ を計測可能な距離 $R$ へと変換する物理的基盤が確立された。SoCの進化により、FFT演算が高速化され、環境ノイズ（雨、霧、構造物の反射）の自動除去が実現。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2015",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "LPWA通信技術の普及",
+                        "text": "<p>LPWA（Low Power Wide Area）通信技術が普及。エッジ処理によるデータダイエットと組み合わせることで、低消費電力・低コストでの遠隔監視が実現された。なぜ「現場で解析」することが不可欠なのか、その理由が明確になった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2018",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "SoC技術による統合計測器の実用化",
+                        "text": "<p>System on Chip（SoC）技術を活用した統合計測器が実用化。CPU、メモリ、DSP（デジタル信号処理）、通信機能（Wi-Fi、LPWA）を1mm角のシリコンチップに集積した「統合頭脳」が実現。ARMプロセッサ、FFT演算エンジン、無線通信機能を1チップに集積し、低消費電力・高性能・小型化を実現。SoCの核心：ARMの低消費電力とFFT演算命令が「1mmの解像度」を実現する計測器の頭脳となった。バッテリー駆動により、山間部での無線監視システムが普及。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "AI・機械学習による最適化とエッジAI",
+                        "text": "<p>人工知能（AI）と機械学習技術を活用した予測制御・最適運転制御が実用化され始めた。エッジAIによる現場での自律的な判断が可能になった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2020",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "損失落差による予知保全技術の確立",
+                        "text": "<p>1mm精度の水位計測により、有効落差の計算から損失落差（H<sub>loss</sub>）をリアルタイムに監視。管路の腐食・劣化を早期に検知する予知保全技術が確立された。計測データが可視化する「水力発電設備の健康寿命」により、数億円規模の設備劣化を防ぐ診断が可能になった。</p>"
+                    }
+                },
+                {
+                    "media": {
+                        "url": "",
+                        "caption": "",
+                        "credit": ""
+                    },
+                    "start_date": {
+                        "year": "2022",
+                        "month": "",
+                        "day": ""
+                    },
+                    "text": {
+                        "headline": "Rapidus 2nmプロセスの発表",
+                        "text": "<p>日本の半導体企業Rapidusが2nmプロセスの開発を発表。次世代のSoC計測器において、エッジAIによる完全自律保全への扉を開く技術として期待される。2nm世代の国産チップが切り拓く自律判断の未来が示された。</p>"
+                    }
+                }
+            ]
+        };
+
+        // 用語解説データ
+        const termExplanations = {
+            "浮き式": "浮き式水位計：水面上に浮きを浮かべ、その上下動を機械的に伝達して水位を測定する方式。シンプルで信頼性が高いが、精度には限界がある。",
+            "圧力式": "圧力式水位計：水の圧力（水圧）を測定して水位を算出する方式。圧力センサーを水底に設置し、水の重さから水位を計算する。",
+            "調速機": "調速機（ガバナー）：水車の回転速度を自動的に一定に保つための装置。発電機の周波数を安定させるために重要な役割を果たす。",
+            "ガバナー": "調速機（ガバナー）：水車の回転速度を自動的に一定に保つための装置。発電機の周波数を安定させるために重要な役割を果たす。",
+            "テレメーターシステム": "テレメーターシステム：遠隔地の計測データを電気信号として送信し、監視センターで受信・表示するシステム。発電所の遠隔監視に不可欠。",
+            "アナログ計算機": "アナログ計算機：連続的な物理量（電圧や電流など）を利用して計算を行うコンピューター。デジタル計算機が普及する前に使用された。",
+            "超音波式水位計": "超音波式水位計：超音波の反射時間を利用して水位を測定する計測器。非接触で測定でき、メンテナンスが容易。",
+            "FFT": "FFT（高速フーリエ変換）：デジタル信号を周波数成分に分解する高速アルゴリズム。信号処理や高精度計測に広く使用される。",
+            "高速フーリエ変換": "FFT（高速フーリエ変換）：デジタル信号を周波数成分に分解する高速アルゴリズム。信号処理や高精度計測に広く使用される。",
+            "マイクロプロセッサ": "マイクロプロセッサ：コンピューターの中央処理装置（CPU）を1つの集積回路（IC）に集約したもの。デジタル制御システムの頭脳。",
+            "SCADA": "SCADA（スカダ）：監視制御・データ取得システム（Supervisory Control And Data Acquisition）。複数の発電所を統合管理するシステム。",
+            "ARM": "ARM：Advanced RISC Machineの略。低消費電力と高性能を両立するCPUアーキテクチャ。スマートフォン向けに開発された電力効率と、FFT演算を高速化するSIMD命令セット（NEON命令）が完備。世界標準のため開発ソフトの資産が豊富。ただし、製造ごとにライセンス料が発生する。スマートフォンから産業機器まで幅広く使用される。",
+            "DCS": "DCS（分散制御システム）：Distributed Control Systemの略。制御機能を複数のコントローラーに分散させ、信頼性と柔軟性を向上させるシステム。",
+            "分散制御システム": "DCS（分散制御システム）：Distributed Control Systemの略。制御機能を複数のコントローラーに分散させ、信頼性と柔軟性を向上させるシステム。",
+            "IoT": "IoT（アイオーティー）：Internet of Things（モノのインターネット）の略。様々な機器をインターネットに接続し、データを収集・分析する技術。",
+            "RISC-V": "RISC-V：2010年にカリフォルニア大学バークレー校で開発されたオープンソースのCPU命令セットアーキテクチャ（ISA）。ライセンス料がゼロで、誰でも自由に使用・改変・実装できる。水位計測に特化した拡張命令を追加でき、完全内製チップ設計により性能向上とコスト削減を同時に実現可能。2025-2030年頃には、IoTデバイス市場でARMと並ぶ、または上回るシェアを獲得すると予測される。",
+            "SIMD": "SIMD（Single Instruction, Multiple Data）：1つの命令で複数のデータを同時に処理する並列演算技術。FFT演算では、大量の数値配列に対して同じ演算（加算、乗算など）を繰り返すため、SIMDが威力を発揮。ARMのNEON命令では、128ビットのレジスタに8個の16ビット整数を格納し、1命令で8組の加算を同時実行できる。理論上8倍の速度向上が可能。",
+            "NEON命令": "NEON命令：ARMアーキテクチャのSIMD命令セット。128ビットのレジスタを使用し、複数のデータを同時に処理できる。FFT演算において、複素数の実部と虚部を同時に処理することで、FFT演算時間を大幅に短縮。リアルタイムでの水位計測を可能にする。",
+            "スマートグリッド": "スマートグリッド：情報通信技術を活用して電力の需給を最適化する次世代送電網。再生可能エネルギーとの連携が可能。",
+            "需要応答制御": "需要応答制御：電力需要に応じて発電量を自動的に調整する制御システム。スマートグリッドの中核技術の一つ。",
+            "FMCW": "FMCW（周波数変調連続波）：Frequency Modulated Continuous Waveの略。レーダー式水位計に使用される技術で、1mm精度の高精度計測を実現。",
+            "周波数変調連続波": "FMCW（周波数変調連続波）：Frequency Modulated Continuous Waveの略。レーダー式水位計に使用される技術で、1mm精度の高精度計測を実現。",
+            "LPWA": "LPWA（エルピーダブリュエー）：Low Power Wide Areaの略。低消費電力で広域通信が可能な無線通信技術。IoTデバイスに適している。",
+            "エッジ処理": "エッジ処理：データを生成する現場（エッジ）で、クラウドに送る前に事前処理や解析を行う技術。通信コストの削減とリアルタイム性の向上が可能。",
+            "データダイエット": "データダイエット：エッジ処理により、必要なデータのみを抽出・圧縮して送信する技術。通信量とコストを大幅に削減。",
+            "SoC": "SoC（システムオンチップ）：System on Chipの略。CPU、メモリ、DSP（デジタル信号処理）、通信機能を1mm角のシリコンに集積した「統合頭脳」。複数の機能要素が1つの半導体チップ上に集積されており、小型化、低消費電力、高速化、低コストが実現される。",
+            "システムオンチップ": "SoC（システムオンチップ）：System on Chipの略。CPU、メモリ、DSP（デジタル信号処理）、通信機能を1mm角のシリコンに集積した「統合頭脳」。",
+            "Wi-Fi": "Wi-Fi（Wireless Fidelity）：IEEE 802.11規格に基づく無線LAN技術。有線LAN（Ethernet）の無線版として開発された。1997年に最初の規格が制定され、その後高速化・高機能化が進んでいる。水位計のネットワーク化の基盤技術。",
+            "IEEE 802.11": "IEEE 802.11：IEEE（米国電気電子学会）が制定した無線LANの国際標準規格。1997年に最初の規格が制定。802.11b（1999年、11Mbps）、802.11g（2003年、54Mbps）、802.11n（2009年、Wi-Fi 4、600Mbps）、802.11ac（2013年、Wi-Fi 5）、802.11ax（2019年、Wi-Fi 6）と進化。",
+            "マイクロプロセッサ": "マイクロプロセッサ：コンピューターの中央処理装置（CPU）を1つの集積回路（IC）に集約したもの。1971年にIntel 4004（4ビット）が世界初のマイクロプロセッサとして登場。SoC（System on Chip）の歴史の始まり。",
+            "マイコン": "マイコン（マイクロコントローラ）：CPU、メモリ、入出力を1チップに統合したもの。1980年にIntel 8051が登場。SoCの原型で、単純な制御用途に使用された。",
+            "GPU": "GPU（Graphics Processing Unit）：画像処理専用のプロセッサ。2010年代からSoCに内蔵されるようになり、並列処理能力を活用して画像処理や機械学習処理を高速化。",
+            "NPU": "NPU（Neural Processing Unit）：機械学習推論を高速化する専用回路。AIアクセラレータとも呼ばれる。2010年代からSoCに搭載され、エッジAIを実現。",
+            "プロセスルール": "プロセスルール：半導体チップの微細化の指標で、トランジスタの最小寸法（ゲート長）を表す。単位はナノメートル（nm）。数値が小さいほど高性能・低消費電力・小型化が実現。1970年代10μmから、2020年代2nm（Rapidus）まで進化。",
+            "DSP": "DSP（デジタル信号処理）：Digital Signal Processingの略。アナログ信号をデジタル信号に変換し、数学的演算によって信号を加工・解析する技術。ADC、フィルタリング、FFT演算、ピーク検出、ノイズ除去などの処理を実行。専用のハードウェア回路（DSPコア）として実装され、CPUよりも高速に信号処理を実行できる。",
+            "AI": "AI（人工知能）：Artificial Intelligenceの略。機械学習などの技術により、人間の知能に近い判断や学習を行うシステム。",
+            "機械学習": "機械学習：データから自動的にパターンやルールを学習するAI技術の一つ。予測や分類などのタスクに使用される。",
+            "エッジAI": "エッジAI：エッジデバイス（現場の機器）上でAI処理を実行する技術。クラウドへの通信が不要で、リアルタイム性が高い。",
+            "損失落差": "損失落差（H<sub>loss</sub>）：有効落差から実際に利用できない損失分を差し引いた値。管路の摩擦や圧力損失などが原因。",
+            "有効落差": "有効落差：上流水位と下流水位の差から損失を差し引いた、実際に発電に利用できる落差。",
+            "予知保全": "予知保全：設備の劣化や異常を早期に検知し、故障前にメンテナンスを行う保全手法。データ分析とAI技術を活用。",
+            "Rapidus": "Rapidus：日本の半導体製造企業。最先端の2nmプロセス技術の開発を進めており、次世代のSoC開発に期待がかかる。",
+            "レーダー式水位計": "レーダー式水位計：電磁波（レーダー）を利用して水位を測定する計測器。非接触で高精度な測定が可能。",
+            "電圧計": "電圧計：電気回路の電圧を測定する計測器。発電システムの状態監視に使用される。",
+            "電流計": "電流計：電気回路を流れる電流の大きさを測定する計測器。発電量の監視に使用される。",
+            "量水標": "量水標（定規）：人類最古の水位計測方法。石や木、鉄製の目盛りで水位を測定する。電力不要で安価だが、目視による直接読み取りが必要で、夜間や悪天候時には使用できない。",
+            "水尺": "水尺：江戸時代に日本で使用された木製の目盛り板。各地の河川に設置され、治水事業に活用された。量水標の一種。",
+            "フロート式水位計": "フロート式水位計：フロート（浮子）が水面の上下に追従し、ワイヤーとプーリー機構を通じて機械的な変位を電気信号に変換する水位計。1950年代から1980年代まで主流だった。",
+            "フロート": "フロート（浮子）：フロート式水位計に使用される浮き。水面の上下動を追従し、ワイヤーを通じて水位を測定する。",
+            "記録紙式": "記録紙式自動記録装置：アナログ記録紙に水位データを自動的に記録する装置。1960年代に普及し、24時間連続監視を可能にした。",
+            "UPS": "UPS（無停電電源装置）：Uninterruptible Power Supplyの略。停電時でも短時間電力を供給する装置。超音波式水位計などのデジタル機器に必要。",
+            "4-20mA": "4-20mA：アナログ信号の標準規格。4mAから20mAの電流範囲で測定値を伝送する。産業用計測器で広く使用される。",
+            "PLC": "PLC（プログラマブルロジックコントローラ）：Programmable Logic Controllerの略。産業用の自動制御装置。1980年代から1990年代前半、水位計のアナログ信号をデジタル信号に変換するために使用された。",
+            "RS-232C": "RS-232C：シリアル通信の標準規格。1980年代から1990年代にかけて、水位計とコンピュータを接続するために使用された。",
+            "RS-485": "RS-485：産業用のシリアル通信規格。複数の機器を1本のバスに接続できる。水位計のネットワーク化に使用された。",
+            "データロガー": "データロガー：計測データを記録・保存するソフトウェアまたは装置。1980年代から1990年代前半、水位データを記録紙に印刷またはフロッピーディスクに保存した。",
+            "TCP/IP": "TCP/IP（Transmission Control Protocol/Internet Protocol）：インターネットで使用される通信プロトコルのセット。1983年にARPANETがTCP/IPに完全移行。世界標準の通信プロトコルとして、水位計のネットワーク化と統合監視システムの基盤技術となった。異なるメーカーの水位計を1つのシステムで監視可能にし、Webブラウザからのアクセスを可能にした。",
+            "フーリエ変換": "フーリエ変換：1822年にジョゼフ・フーリエが確立した数学的理論。時間領域の信号を周波数領域に変換する手法。FFT（高速フーリエ変換）の理論的基礎となり、信号処理による高精度な水位計測の数学的根拠。",
+            "フーリエ級数": "フーリエ級数：任意の周期関数を三角関数（サイン波とコサイン波）の級数で表現する数学的手法。フーリエ変換の基礎理論。",
+            "情報理論": "情報理論：1948年にクロード・シャノンが確立した理論。デジタル信号処理、データ通信、ノイズ除去、データ圧縮などの数学的基盤。デジタル計測システムやSCADAシステムの発展を支えた。",
+            "信号処理": "信号処理：計測データから不要なノイズを除去し、有用な情報を抽出する技術。フーリエ変換やFFTアルゴリズムを用いて、高精度な水位計測を実現。",
+            "三角関数": "三角関数：サイン（sin）、コサイン（cos）、タンジェント（tan）などの関数。周期現象を記述する数学的ツール。紀元前200年頃、古代ギリシャのヒッパルコスやプトレマイオスにより基礎理論が確立された。フーリエ級数・フーリエ変換の基礎となり、信号処理による高精度な水位計測の数学的根拠。",
+            "微分": "微分：関数の変化率を求める数学的手法。1684年にライプニッツが、1665-1667年にニュートンが独立に発見。物理現象の数式化を可能にし、制御理論、信号処理、最適化問題などの数学的基盤。自動制御システムやデジタル信号処理技術の開発を支えた。",
+            "積分": "積分：面積や体積を求める数学的手法。微分と対をなす概念で、1684年にライプニッツが、1665-1667年にニュートンが独立に発見。物理現象の数式化を可能にし、制御理論、信号処理、最適化問題などの数学的基盤。自動制御システムやデジタル信号処理技術の開発を支えた。",
+            "微積分": "微積分：微分と積分を合わせた数学の分野。1684年にライプニッツが、1665-1667年にニュートンが独立に発見。物理現象の数式化を可能にし、制御理論、信号処理、最適化問題などの数学的基盤。",
+            "ピタゴラスの定理": "ピタゴラスの定理（三平方の定理）：直角三角形の辺の長さの関係を示す定理。紀元前6世紀頃、ピタゴラス（またはピタゴラス学派）により確立。定理：$a^2 + b^2 = c^2$（$c$は斜辺）。距離計測、三角測量、位置計算の数学的基盤となり、水力発電所の建設時の測量、水位計の設置位置と計測距離の計算、レーダー・超音波による距離計測、複数センサー間の距離計算など、計測・監視システムの位置計算の基礎理論。",
+            "三平方の定理": "ピタゴラスの定理（三平方の定理）：直角三角形の辺の長さの関係を示す定理。$a^2 + b^2 = c^2$（$c$は斜辺）。距離計測、三角測量、位置計算の数学的基盤。",
+            "レーダー": "レーダー（RADAR: Radio Detection and Ranging）：電磁波を送信し、対象物からの反射波を受信することで距離・方向・速度を測定する技術。1940年代、第二次世界大戦中に軍事技術として急速に発展。レーダーの基本原理が、後に電波式水位計（FMCW方式）の技術的ルーツとなった。",
+            "FMCW": "FMCW（周波数変調連続波）：Frequency Modulated Continuous Waveの略。周波数を連続的に線形に変化させる連続波を送信し、送信波と反射波の周波数差（ビート周波数）から距離を測定するレーダー方式。スウィープ制御により、24GHzや77GHzといった極めて高い周波数を滑らかに上げ下げする。パルスレーダーより高精度で、距離と速度の両方を同時に測定可能。電波式水位計で採用されている方式。1mm精度の高精度計測が可能。",
+            "電波式水位計": "電波式水位計：電磁波（ミリ波、24GHz/77GHz帯）を使用した水位計測器。FMCW方式により、光速に近い速度（約30万km/s）で計測するため、天候の影響をほぼ受けず、1mm精度の高精度計測が可能。レーダー技術の民生転用として、2005年頃から実用化された。",
+            "ミリ波": "ミリ波：波長が1mm～10mm（周波数30GHz～300GHz）の電磁波。直進性が強く、反射・散乱が少ない。24GHz帯（波長約12.5mm）と77GHz帯（波長約3.9mm）が電波式水位計で主流。77GHz帯の方が波長が短いため、より高い解像度（1mm以下）での計測が可能。",
+            "電磁波": "電磁波：電場と磁場が互いに振動しながら空間を伝播する波。光、電波、X線、ガンマ線など、すべて電磁波の一種。真空中でも伝播し、光速（約30万km/s）で進むため、大気の状態（温度、湿度、気圧）の影響をほとんど受けない。電波式水位計は、超音波（音速約340m/s、温度依存）と比べて高精度・高安定性を実現できる。",
+            "ADC": "ADC（アナログ-デジタル変換器）：Analog-to-Digital Converterの略。アナログ信号をデジタル信号に変換する装置。2000年代には16-24ビット、1MHz以上の高速ADCが低価格化し、より高精度な信号のデジタル化が可能になった。",
+            "DSP": "DSP（デジタル信号処理チップ）：Digital Signal Processorの略。信号処理に特化した専用プロセッサ。Texas InstrumentsのTMS320シリーズ、Analog DevicesのADSPシリーズなど。FFT演算をリアルタイムで実行可能。",
+            "デジタルフィルタ": "デジタルフィルタ：デジタル信号処理によりノイズを除去する技術。IIR（無限インパルス応答）フィルタ、FIR（有限インパルス応答）フィルタ、適応フィルタ、ウェーブレット変換などがある。2000年代のデジタル信号処理技術の進歩により、ノイズ除去機能が強化された。",
+            "カルマンフィルタ": "カルマンフィルタ：過去のデータを活用した予測的フィルタリング技術。統計的手法により、ノイズを含む観測データから真の値を推定する。2000年代のデジタル信号処理技術の進歩により、超音波式水位計のノイズ除去に応用された。",
+            "ウェーブレット変換": "ウェーブレット変換：FFTに代わる新しい信号解析手法。時間-周波数領域の両方の情報を保持する。2000年代のデジタル信号処理技術の進歩により、ノイズ除去アルゴリズムとして採用された。",
+            "イーサネット": "イーサネット：有線LANで使用される標準的な通信規格。TCP/IP over Ethernetにより、標準的なネットワークケーブルで水位計を接続可能にした。複数の水位計を1つのネットワークに接続し、統合監視を実現。",
+            "HTTP": "HTTP（HyperText Transfer Protocol）：Webブラウザとサーバー間でデータを送受信するプロトコル。TCP/IPを使用。水位計にWebサーバー機能を内蔵することで、ブラウザから直接アクセス可能になった。",
+            "HTTPS": "HTTPS（HTTP Secure）：暗号化されたHTTP通信。SSL/TLSによりデータの暗号化を行う。水位計の遠隔監視において、データの盗聴を防止するセキュリティ技術。",
+            "MQTT": "MQTT（Message Queuing Telemetry Transport）：IoT向けの軽量通信プロトコル。TCPを使用。低帯域幅、低消費電力の環境に適しており、水位データをクラウドに効率的に送信するために使用される。",
+            "SNMP": "SNMP（Simple Network Management Protocol）：ネットワーク管理プロトコル。UDPを使用。水位計の遠隔監視・診断に使用され、定期的に水位計の状態（正常/異常、バッテリー残量など）を取得する。",
+            "IPv4": "IPv4：32ビットのIPアドレス。約43億個のアドレスが使用可能。例：192.168.1.1。現在、アドレスが枯渇しつつあるが、水位計のネットワーク化で広く使用されている。",
+            "IPv6": "IPv6：128ビットのIPアドレス。約340澗（かん）個のアドレスが使用可能。例：2001:0db8:85a3:0000:0000:8a2e:0370:7334。IPv4の後継として開発され、将来のIoTデバイスの爆発的増加に対応。",
+            "C#": "C#（C-Sharp）：Microsoftが2000年に開発したオブジェクト指向プログラミング言語。Windows環境でのアプリケーション開発に強みを持ち、WindowsベースのSCADAシステムの開発、制御室の監視画面（HMI）の開発、制御ソフトウェア（発電量制御、水門制御）の開発に広く使用される。.NET Framework/.NET Coreによる豊富なライブラリを活用し、リアルタイムデータの可視化、グラフ表示、アラーム機能を実装。PLC（プログラマブルロジックコントローラ）との通信（Modbus、OPC UAなど）にも使用される。",
+            "PHP": "PHP（PHP: Hypertext Preprocessor）：1995年に開発されたサーバーサイドスクリプト言語。Webアプリケーション開発に強みを持つ。2000年代後半から、Webベースの監視システム、レポート生成システム、データ可視化ダッシュボード、RESTful APIの開発に広く使用される。本社から全国の発電所を監視するWebアプリケーションの開発に適しており、HTML、CSS、JavaScriptと自然に統合可能。オープンソースで無料、MySQL、PostgreSQLなどとの連携が容易。",
+            "パソコン": "パソコン（PC：Personal Computer）：個人向けのコンピューター。1981年にIBM PCが登場し、ビジネス用途に普及。制御室での監視システム、SCADAシステムの実行環境として採用され、データ処理、制御ソフトウェアの実行、リアルタイムデータの可視化、グラフ表示、アラーム機能の実装が可能になった。Windows環境での開発が進み、制御室のオペレーター向けデスクトップアプリケーションの基盤となった。",
+            "PC": "パソコン（PC：Personal Computer）：個人向けのコンピューター。制御室での監視システム、SCADAシステムの実行環境として使用される。",
+            "携帯電話": "携帯電話：移動体通信端末。1990年代に第二世代携帯電話（2G）が普及し、デジタル通信が実現。携帯電話による遠隔監視、緊急連絡、異常時の通知が可能になった。発電所の運転員が現場外からも連絡を受けることができ、緊急時の対応が迅速化。モバイル通信技術が、後のスマートフォンによる監視システムの基盤となった。",
+            "スマートフォン": "スマートフォン：高機能な携帯電話。2007年にAppleがiPhoneを発売し、スマートフォン時代が始まる。モバイルアプリによる監視システムが実現し、Webベースの監視システムへのアクセス、リアルタイムデータの可視化、プッシュ通知による異常検知、遠隔操作が可能になった。発電所の運転員がスマートフォンから発電量データを確認し、異常時に通知を受け取ることができるようになった。",
+            "iPhone": "iPhone：Appleが開発したスマートフォン。2007年に発売され、スマートフォン時代の始まりとなった。スマートフォンの普及により、モバイルアプリによる監視システムが実現。また、スマートフォンの需要により、SoCの大量生産が進み、ミリ波帯の半導体チップのコストが劇的に低下し、電波式水位計の実用化を後押しした。"
+        };
+        
+        // テキストを自然な終わりで50文字以内に収める関数
+        function truncateToFit(text, maxLength) {
+            if (text.length <= maxLength) return text;
+            
+            // 50文字以内に収まるように短縮
+            let truncated = text.substring(0, maxLength);
+            
+            // 句読点やスペースで区切って、自然な終わりにする
+            // 最後の句読点（。、.、,）を探す
+            const lastPeriod = Math.max(
+                truncated.lastIndexOf('。'),
+                truncated.lastIndexOf('、'),
+                truncated.lastIndexOf('.'),
+                truncated.lastIndexOf(',')
+            );
+            
+            // 最後のスペースを探す
+            const lastSpace = truncated.lastIndexOf(' ');
+            
+            // 句読点があれば、その位置で切る
+            if (lastPeriod > maxLength * 0.6) {
+                truncated = truncated.substring(0, lastPeriod + 1);
+            }
+            // スペースがあれば、その位置で切る
+            else if (lastSpace > maxLength * 0.6) {
+                truncated = truncated.substring(0, lastSpace);
+            }
+            // それ以外は、単語の途中でも切る（「...」は付けない）
+            else {
+                truncated = truncated.substring(0, maxLength);
+            }
+            
+            return truncated;
+        }
+        
+        // スライダー用のデータ抽出（「西暦何年に何が起こった」形式、50文字以内、100項目）
+        function extractTickerItems() {
+            const items = [];
+            const maxLength = 50;
+            
+            // 年表データから出来事を抽出（「西暦 + 年: + headline」形式のみ）
+            timelineData.events.forEach(event => {
+                const year = event.start_date.year || '';
+                const headline = event.text.headline || '';
+                
+                if (headline && year) {
+                    // 「西暦 + 年: + headline」形式で作成
+                    let item = `${year}年: ${headline}`;
+                    
+                    // 50文字以内に収まるように調整
+                    if (item.length > maxLength) {
+                        // headlineを短縮
+                        const maxHeadlineLen = maxLength - (year.length + 2); // "年: "の分を考慮
+                        const truncatedHeadline = truncateToFit(headline, maxHeadlineLen);
+                        item = `${year}年: ${truncatedHeadline}`;
+                    }
+                    
+                    // 50文字以内に収まり、有効な項目のみ追加
+                    if (item.length <= maxLength && item.length > 0) {
+                        items.push(item);
+                    }
+                }
+            });
+            
+            // 50文字以内に収まる項目のみをフィルタリング
+            const filteredItems = items.filter(item => item.length <= maxLength && item.length > 0);
+            
+            // 重複を削除
+            const uniqueItems = Array.from(new Set(filteredItems));
+            
+            // 100項目に調整（不足する場合は重複を許可せず、既存の項目をそのまま使用）
+            return uniqueItems.slice(0, 100);
+        }
+        
+        // スライダー用の変数
+        let allTickerItems = [];
+        let currentIndex = 0;
+        let isAutoMode = true;
+        let autoSlideInterval = null;
+        
+        // スライダーの初期化
+        function initSlider() {
+            const tickerContent = document.getElementById('tickerContent');
+            if (!tickerContent) return;
+            
+            // データを抽出
+            allTickerItems = extractTickerItems();
+            
+            // ランダムにシャッフル
+            for (let i = allTickerItems.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allTickerItems[i], allTickerItems[j]] = [allTickerItems[j], allTickerItems[i]];
+            }
+            
+            // 既に100項目に制限されているが、念のため確認
+            allTickerItems = allTickerItems.slice(0, Math.min(100, allTickerItems.length));
+            
+            // 初期表示
+            showRandomItem();
+            
+            // 自動スライドを開始
+            startAutoSlide();
+            
+            // ボタンのイベントリスナーを設定
+            setupSliderButtons();
+        }
+        
+        // ランダムなアイテムを1つ取得
+        function getRandomItem() {
+            if (allTickerItems.length === 0) return '';
+            const randomIndex = Math.floor(Math.random() * allTickerItems.length);
+            return allTickerItems[randomIndex];
+        }
+        
+        // ランダムなアイテムを表示（1行）
+        function showRandomItem() {
+            const tickerContent = document.getElementById('tickerContent');
+            if (!tickerContent || allTickerItems.length === 0) return;
+            
+            // フェードアウト
+            tickerContent.classList.add('fade-out');
+            
+            setTimeout(() => {
+                // ランダムに1つ選択して表示
+                const item = getRandomItem();
+                tickerContent.textContent = item;
+                
+                // フェードイン
+                tickerContent.classList.remove('fade-out');
+            }, 150);
+        }
+        
+        // 次のアイテムを表示（ランダム、1行）
+        function showNextItem() {
+            const tickerContent = document.getElementById('tickerContent');
+            if (!tickerContent || allTickerItems.length === 0) return;
+            
+            // フェードアウト
+            tickerContent.classList.add('fade-out');
+            
+            setTimeout(() => {
+                // ランダムに1つ選択して表示
+                const item = getRandomItem();
+                tickerContent.textContent = item;
+                
+                // フェードイン
+                tickerContent.classList.remove('fade-out');
+            }, 150);
+        }
+        
+        // 前のアイテムを表示（ランダム、1行）
+        function showPrevItem() {
+            const tickerContent = document.getElementById('tickerContent');
+            if (!tickerContent || allTickerItems.length === 0) return;
+            
+            // フェードアウト
+            tickerContent.classList.add('fade-out');
+            
+            setTimeout(() => {
+                // ランダムに1つ選択して表示
+                const item = getRandomItem();
+                tickerContent.textContent = item;
+                
+                // フェードイン
+                tickerContent.classList.remove('fade-out');
+            }, 150);
+        }
+        
+        // 自動スライドを開始
+        function startAutoSlide() {
+            if (autoSlideInterval) clearInterval(autoSlideInterval);
+            if (!isAutoMode) return;
+            
+            autoSlideInterval = setInterval(() => {
+                showNextItem();
+            }, 5000); // 5秒ごとに自動スライド
+        }
+        
+        // 自動スライドを停止
+        function stopAutoSlide() {
+            if (autoSlideInterval) {
+                clearInterval(autoSlideInterval);
+                autoSlideInterval = null;
+            }
+        }
+        
+        // スライダーボタンの設定
+        function setupSliderButtons() {
+            const nextButton = document.getElementById('nextButton');
+            const autoButton = document.getElementById('autoButton');
+            
+            if (nextButton) {
+                nextButton.addEventListener('click', () => {
+                    showNextItem();
+                });
+            }
+            
+            if (autoButton) {
+                autoButton.addEventListener('click', () => {
+                    isAutoMode = !isAutoMode;
+                    
+                    if (isAutoMode) {
+                        autoButton.textContent = '自動';
+                        autoButton.classList.add('active');
+                        startAutoSlide();
+                    } else {
+                        autoButton.textContent = '手動';
+                        autoButton.classList.remove('active');
+                        stopAutoSlide();
+                    }
+                });
+            }
+        }
+        
+        // スライダーを即座に初期化
+        initSlider();
+        
+        // テキスト内の用語をクリック可能なリンクに変換する関数
+        function wrapTermsInText(text) {
+            if (!text) return text;
+            let processedText = text;
+            
+            // HTMLタグを一時的に保護
+            const tagPlaceholders = [];
+            let placeholderIndex = 0;
+            processedText = processedText.replace(/<[^>]+>/g, (tag) => {
+                const placeholder = `__TAG_${placeholderIndex}__`;
+                tagPlaceholders[placeholderIndex] = tag;
+                placeholderIndex++;
+                return placeholder;
+            });
+            
+            // 用語を長い順にソート（長い用語を先に処理することで、短い用語が長い用語の一部として誤ってマッチするのを防ぐ）
+            const sortedTerms = Object.keys(termExplanations).sort((a, b) => b.length - a.length);
+            sortedTerms.forEach(term => {
+                // エスケープが必要な文字をエスケープ
+                const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                // 単純に用語を置換（HTMLタグは既に保護されているので問題ない）
+                const regex = new RegExp(`(${escapedTerm})`, 'g');
+                processedText = processedText.replace(regex, `<span class="term" data-term="${term}">$1</span>`);
+            });
+            
+            // HTMLタグを復元
+            for (let i = 0; i < tagPlaceholders.length; i++) {
+                processedText = processedText.replace(`__TAG_${i}__`, tagPlaceholders[i]);
+            }
+            
+            return processedText;
+        }
+        
+        // 年表データのテキストに用語リンクを追加
+        timelineData.events.forEach(event => {
+            if (event.text.text) {
+                event.text.text = wrapTermsInText(event.text.text);
+            }
+            if (event.text.headline) {
+                event.text.headline = wrapTermsInText(event.text.headline);
+            }
+        });
+        
+        // TimelineJSの初期化
+        window.timeline = new TL.Timeline('timeline-embed', timelineData, {
+            language: 'ja',
+            height: 800,
+            width: '100%',
+            initial_zoom: 2,
+            zoom_sequence: [0.5, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+        });
+        
+        // モーダルウィンドウの処理
+        const modal = document.getElementById('termModal');
+        const modalTermName = document.getElementById('modalTermName');
+        const modalExplanation = document.getElementById('modalExplanation');
+        const closeBtn = document.querySelector('.close');
+        
+        // モーダルを開く関数
+        function openModal(term) {
+            modalTermName.textContent = term;
+            modalExplanation.innerHTML = termExplanations[term] || '解説が見つかりませんでした。';
+            modal.style.display = 'block';
+        }
+        
+        // モーダルを閉じる関数
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+        
+        // 用語クリック時の処理（イベント委譲を使用）
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('term')) {
+                const term = e.target.getAttribute('data-term');
+                if (term && termExplanations[term]) {
+                    openModal(term);
+                }
+            }
+        });
+        
+        // 閉じるボタンのクリック
+        closeBtn.addEventListener('click', closeModal);
+        
+        // モーダル背景をクリックしたら閉じる
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // ESCキーでモーダルを閉じる
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.style.display === 'block') {
+                closeModal();
+            }
+        });
+        
+    </script>
+</body>
+</html>
